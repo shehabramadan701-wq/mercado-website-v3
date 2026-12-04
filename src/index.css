@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🎨 ألوان الموقع — كل لون مكتوب R G B علشان الشفافية تشتغل (bg-ink/80) */
+:root {
+  --ink: 8 12 16; /* الخلفية: أسود مايل للزيتي */
+  --ink-800: 14 20 26; /* الكروت */
+  --ink-700: 22 30 38;
+  --ink-600: 36 46 57; /* الخطوط والفواصل */
+  --paper: 240 244 246; /* الكلام */
+  --paper-200: 222 228 232;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    @apply bg-ink text-paper antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ink font-sans text-paper;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-brand-pink text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-pink ring-offset-2 ring-offset-ink;
+  }
+}
+
+@layer components {
+  .footer-link {
+    @apply text-paper/55 transition-colors duration-300 hover:text-brand-pink;
+  }
+}
+
+@layer utilities {
+  /* كلام بتدرّج البينك والزيتي */
+  .text-duo {
+    background-image: linear-gradient(100deg, #f04ba3 0%, #c45aa8 40%, #2cc7c0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* إطار بتدرّج اللونين */
+  .border-duo {
+    border: 1px solid transparent;
+    background: linear-gradient(rgb(var(--ink-800)), rgb(var(--ink-800))) padding-box,
+      linear-gradient(120deg, rgba(226, 38, 143, 0.7), rgba(34, 181, 175, 0.7)) border-box;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* نقط زي خلفية كارت ميركادو — بتاخد لونها من currentColor */
+  .halftone {
+    background-image: radial-gradient(currentColor 1px, transparent 1.6px);
+    background-size: 14px 14px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* نص مفرّغ (outline) */
+  .text-outline {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+}
+
+/* حبيبات خفيفة فوق الموقع كله بتدي إحساس الورق المطبوع */
+
+
+/* سلايدر الكمية في حاسبة الأسعار */
+.range {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-full;
+  background: linear-gradient(
+    to left,
+    theme('colors.brand.pink.DEFAULT') var(--fill, 0%),
+    rgb(var(--ink-600)) var(--fill, 0%)
+  );
+}
+.range::-webkit-slider-thumb {
+  @apply h-6 w-6 appearance-none rounded-full border-4 border-ink bg-brand-pink shadow-lg transition-transform;
+}
+.range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.range::-moz-range-thumb {
+  @apply h-5 w-5 rounded-full border-4 border-ink bg-brand-pink;
+}
+
+/* قفل الـ scroll (Preloader / منيو / Modal) */
+html.scroll-locked {
+  overflow: hidden;
+}
+
+/* الكلام اللي بيتبدّل (زي اسم المشروع في الأعمال) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
