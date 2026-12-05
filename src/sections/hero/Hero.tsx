@@ -1,13 +1,14 @@
 import { animate, motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useAppSelector } from '@/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { site } from '@/config/site';
 import { Highlight } from '@/lib/highlight';
 import { scrollToSection } from '@/lib/scroll';
 import { cn } from '@/lib/utils';
+import { setSceneReady as markSceneReady } from '@/features/ui/uiSlice';
 import { Hero3D } from '@/sections/hero/Hero3D';
 
 const [pinkSide, tealSide] = site.hero.sides;
@@ -21,6 +22,7 @@ const FLIP_BACK_AT = 0.22;
  * القلبة مش مربوطة بسرعة الـ scroll: بتحصل كاملة في ثانية، فعمرها ما تقف في النص.
  */
 export function Hero() {
+  const dispatch = useAppDispatch();
   const introDone = useAppSelector((state) => state.ui.introDone);
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
@@ -48,7 +50,11 @@ export function Hero() {
     return () => controls.stop();
   }, [introDone, sceneReady, intro]);
 
-  const onReady = useCallback(() => setSceneReady(true), []);
+  // العملة الـ 3D جهزت → شاشة التحميل تقدر تخلص
+  const onReady = useCallback(() => {
+    setSceneReady(true);
+    dispatch(markSceneReady());
+  }, [dispatch]);
 
   // الخلفية بتتلوّن مع القلبة
   const pinkGlow = useTransform(flip, [0, 1], [1, 0.2]);
