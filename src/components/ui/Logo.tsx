@@ -33,10 +33,21 @@ interface DrawProps {
 }
 
 /** الكلمة MERCADO */
-export function Wordmark({ className, draw = false, delay = 0 }: DrawProps) {
+export function Wordmark({ className, draw = false, delay = 0, glow = false }: DrawProps & { glow?: boolean }) {
+  // glow = الحروف بتدرّج بينك ← زيتي (للفوتر)
+  const paint = glow ? 'url(#wordmark-glow)' : 'currentColor';
   return (
     <svg viewBox="0 0 274 42" className={cn('h-auto', className)} role="img" aria-label="MERCADO">
-      <g fill="none" stroke="currentColor" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
+      {glow && (
+        <defs>
+          <linearGradient id="wordmark-glow" x1="0" y1="0" x2="274" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#EC2987" />
+            <stop offset="0.5" stopColor="#B04A9F" />
+            <stop offset="1" stopColor="#1496A2" />
+          </linearGradient>
+        </defs>
+      )}
+      <g fill="none" stroke={paint} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
         {letters.map((d, index) => (
           <motion.path
             key={d}
@@ -53,7 +64,7 @@ export function Wordmark({ className, draw = false, delay = 0 }: DrawProps) {
         cx={20}
         cy={29}
         r={3}
-        fill="currentColor"
+        fill={paint}
         initial={draw ? { scale: 0 } : false}
         animate={{ scale: 1 }}
         transition={{ type: 'spring', stiffness: 400, damping: 12, delay: delay + 0.6 }}

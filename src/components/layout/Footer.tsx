@@ -88,7 +88,7 @@ export function Footer() {
 
       {/* الاسم الكبير — بيترسم حرف حرف أول ما يظهر */}
       <motion.div
-        className="mx-auto mt-16 max-w-7xl px-5 text-paper/25 sm:px-8"
+        className="mx-auto mt-16 max-w-7xl px-5 sm:px-8"
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -117,13 +117,26 @@ export function Footer() {
   );
 }
 
+/**
+ * MERCADO الكبيرة: أول ما توصلها بتنوّر —
+ * الحروف بتترسم بتدرّج البينك والزيتي ووراها توهّج خفيف.
+ */
 function InViewWordmark() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const lit = useInView(ref, { once: true, amount: 0.6 });
   return (
-    <div ref={ref} dir="ltr" className="transition-colors duration-700 hover:text-brand-pink">
-      {inView && <Wordmark draw className="w-full" />}
-      {!inView && <div className="aspect-[274/42] w-full" />}
+    <div ref={ref} dir="ltr" className="relative">
+      <div
+        aria-hidden
+        className={`absolute -inset-x-[10%] -inset-y-[60%] bg-[radial-gradient(ellipse_50%_50%_at_30%_50%,rgba(236,41,135,0.22),transparent_70%),radial-gradient(ellipse_50%_50%_at_72%_50%,rgba(20,150,162,0.22),transparent_70%)] transition-opacity duration-[1600ms] ${lit ? 'opacity-100' : 'opacity-0'}`}
+      />
+      {/* الحروف باهتة قبل ما توصل */}
+      <Wordmark className="relative w-full text-paper/[0.08]" />
+      {lit && (
+        <div className="absolute inset-0 drop-shadow-[0_0_14px_rgba(236,41,135,0.35)]">
+          <Wordmark draw glow className="w-full" />
+        </div>
+      )}
     </div>
   );
 }

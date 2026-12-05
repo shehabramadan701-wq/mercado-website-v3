@@ -124,7 +124,6 @@ interface Floater {
 }
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const smooth = (t: number) => t * t * (3 - 2 * t);
 const easeOutBack = (t: number) => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2);
 
 export class HeroScene {
@@ -136,6 +135,8 @@ export class HeroScene {
   private floaters: Floater[] = [];
   private progress = 0;
   private intro = 0;
+  /** 0 = الوش البينك، 1 = الوش الزيتي (بيتحرك لوحده لفة كاملة) */
+  private flip = 0;
   private wide = true;
   private frame = 0;
   private disposables: { dispose: () => void }[] = [];
@@ -179,14 +180,14 @@ export class HeroScene {
       this.floaters.push({ mesh, base: new Vector3(...base), drift: new Vector3(...drift), spin: new Vector3(...spin), rotation, delay });
       this.disposables.push(geometry);
     };
-    add(new TorusGeometry(2.35, 0.055, 16, 120), teal, [0, 0, -0.6], [0, 0, 0], [0.5, 0.9, 0], 0.05, [1.25, 0.35, 0]);
     add(new SphereGeometry(0.34, 32, 24), pink, [-2.25, 1.35, -0.4], [-0.7, 0.9, 0.3], [0, 0, 0], 0.15);
     add(new SphereGeometry(0.2, 32, 24), teal, [2.05, -1.4, 0.7], [0.8, -0.6, 0.4], [0, 0, 0], 0.25);
     add(new CapsuleGeometry(0.16, 0.62, 8, 16), teal, [-2.05, -1.25, 0.4], [-0.9, -0.7, 0.2], [1.2, 0.4, 2], 0.3, [0.4, 0, 0.9]);
     add(new TorusGeometry(0.26, 0.1, 16, 40), pink, [1.75, 1.75, -0.8], [0.6, 1.1, -0.2], [1.6, 1.1, 0], 0.35, [0.6, 0.3, 0]);
-    add(new BoxGeometry(1.05, 0.62, 0.05), pearl, [2.35, 0.55, -0.5], [1.1, 0.2, 0.3], [0.4, 2.2, 0.3], 0.4, [0.25, -0.55, 0.12]);
+    add(new TorusGeometry(0.2, 0.075, 16, 40), teal, [2.25, 0.25, -0.2], [1.0, 0.1, 0.3], [0.8, 1.6, 0.4], 0.4, [1.1, 0.5, 0.2]);
     add(new SphereGeometry(0.09, 16, 12), pearl, [-1.2, 2.0, 0.6], [-0.3, 0.8, 0.2], [0, 0, 0], 0.45);
     add(new SphereGeometry(0.12, 16, 12), pink, [0.9, -2.05, 0.3], [0.2, -0.9, 0.3], [0, 0, 0], 0.5);
+    add(new SphereGeometry(0.07, 16, 12), pearl, [-2.6, -0.2, 0.5], [-0.6, 0, 0.2], [0, 0, 0], 0.55);
 
     this.disposables.push(disc);
     this.scene.add(this.root);
@@ -196,6 +197,12 @@ export class HeroScene {
   /** مكان الـ scroll جوه الـ Hero (0 → 1) */
   setProgress(value: number) {
     this.progress = clamp01(value);
+    this.requestRender();
+  }
+
+  /** قلبة العملة (0 → 1) */
+  setFlip(value: number) {
+    this.flip = value;
     this.requestRender();
   }
 
@@ -240,13 +247,13 @@ export class HeroScene {
       this.root.scale.setScalar(0.66);
     }
 
-    // العملة: بتدخل بلفّة (يتشقلب) ← ومع الـ scroll بتتقلب على الوش الزيتي
-    const enter = easeOutBack(clamp01(t / 0.7));
-    const flip = smooth(clamp01((p - 0.18) / 0.45));
+    // العملة: بتدخل بلفّة (يتشقلب) ← وبتتقلب لفة كاملة على الوش الزيتي لما تنزل
+    const enter = easeOutBack(clamp01(t / 0.6));
+    const flip = this.flip;
     this.coin.scale.setScalar(Math.max(0.001, enter));
-    this.coin.rotation.y = -0.38 + Math.PI * flip + (1 - clamp01(t / 0.7)) * Math.PI * 2;
-    this.coin.rotation.x = 0.12 - 0.18 * Math.sin(flip * Math.PI);
-    this.coin.position.y = -0.25 * p;
+    this.coin.rotation.y = -0.38 + Math.PI * flip + (1 - clamp01(t / 0.6)) * Math.PI * 2;
+    this.coin.rotation.x = 0.12 - 0.22 * Math.sin(Math.min(1, Math.max(0, flip)) * Math.PI);
+    this.coin.position.y = -0.2 * p;
 
     // الأشكال: بتظهر واحدة ورا التانية، وبتبعد وتلف مع الـ scroll
     for (const item of this.floaters) {

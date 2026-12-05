@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 interface Hero3DProps {
   progress: MotionValue<number>;
   intro: MotionValue<number>;
+  flip: MotionValue<number>;
   onReady: () => void;
 }
 
@@ -14,7 +15,7 @@ interface Hero3DProps {
  * ملف three.js بيتحمّل بعد ما الصفحة تظهر (مش بيأخّر فتح الموقع)،
  * ولو الجهاز مش بيدعم 3D بيظهر اللوجو عادي.
  */
-export function Hero3D({ progress, intro, onReady }: Hero3DProps) {
+export function Hero3D({ progress, intro, flip, onReady }: Hero3DProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
 
@@ -29,11 +30,13 @@ export function Hero3D({ progress, intro, onReady }: Hero3DProps) {
         const scene = new HeroScene(canvas);
         scene.setProgress(progress.get());
         scene.setIntro(intro.get());
+        scene.setFlip(flip.get());
         const observer = new ResizeObserver(() => scene.resize());
         observer.observe(canvas);
         cleanups.push(
           progress.on('change', (value) => scene.setProgress(value)),
           intro.on('change', (value) => scene.setIntro(value)),
+          flip.on('change', (value) => scene.setFlip(value)),
           () => observer.disconnect(),
           () => scene.dispose(),
         );
@@ -50,7 +53,7 @@ export function Hero3D({ progress, intro, onReady }: Hero3DProps) {
       cancelled = true;
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, [progress, intro, onReady]);
+  }, [progress, intro, flip, onReady]);
 
   return (
     <>
