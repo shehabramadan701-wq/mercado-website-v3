@@ -16,10 +16,10 @@ export default {
           200: 'rgb(var(--paper-200) / <alpha-value>)',
         },
         night: { DEFAULT: '#101519', 800: '#161D23' },
-        // 💗 البينك و 🩵 الزيتي — لونين البراند، شغالين مع بعض في كل حتة
+        // 💗 البينك و 🩵 الزيتي — من كارت الشركة بالظبط، شغالين مع بعض في كل حتة
         brand: {
-          pink: { DEFAULT: '#E2268F', deep: '#A8176A', dark: '#5E123D', soft: '#F59CCB' },
-          teal: { DEFAULT: '#22B5AF', deep: '#138A85', dark: '#0B4643', soft: '#9FE3DF' },
+          pink: { DEFAULT: '#EC2987', deep: '#BF2061', dark: '#6E1240', soft: '#F79CC6' },
+          teal: { DEFAULT: '#1496A2', deep: '#0B7480', dark: '#0A3D47', soft: '#7FCED6' },
           gray: '#8B8E98',
         },
       },
@@ -29,7 +29,7 @@ export default {
       },
       backgroundImage: {
         // التدرّج الرسمي: بينك ← زيتي
-        duo: 'linear-gradient(110deg, #E2268F 0%, #B4459B 45%, #22B5AF 100%)',
+        duo: 'linear-gradient(110deg, #EC2987 0%, #9B3B90 48%, #1496A2 100%)',
       },
     },
   },

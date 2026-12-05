@@ -60,6 +60,13 @@ export function Footer() {
               {site.phone}
             </a>
           </li>
+          {site.phone2 && (
+            <li>
+              <a href={`tel:${site.phone2.replace(/\s/g, '')}`} dir="ltr" className="footer-link">
+                {site.phone2}
+              </a>
+            </li>
+          )}
           {site.website && (
             <li>
               <a href={`https://${site.website}`} target="_blank" rel="noreferrer" dir="ltr" className="footer-link">

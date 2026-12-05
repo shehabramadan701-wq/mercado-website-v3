@@ -14,9 +14,11 @@ export const site = {
   demoNote: 'نسخة عرض: الأعمال والأرقام والآراء تجريبية.',
 
   phone: '0100 151 8887',
+  /** رقم تاني (من كارت الشركة) — خليه '' لو مش عايزه يظهر */
+  phone2: '0102 106 3091',
   whatsapp: '201001518887', // من غير + ومن غير مسافات
   website: 'www.mercadoegypt.net',
-  email: '',
+  email: 'info@mercadoegypt.net',
   address: '',
   hours: '',
 
@@ -32,7 +34,7 @@ export const site = {
    * الكلمة اللي بين *نجمتين* بتتلوّن بلون الوش.
    */
   hero: {
-    eyebrow: 'MERCADO — ADVERTISING · MARKETING · PRINT',
+    eyebrow: 'YOUR VISION. OUR CREATION.',
     sides: [
       {
         tone: 'pink',

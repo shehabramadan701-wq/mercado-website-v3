@@ -1,7 +1,7 @@
 import type { Client, Faq, ProcessStep, Stat, Testimonial } from '@/types';
 
 export const stats: Stat[] = [
-  { id: 'years', value: 12, prefix: '+', label: 'سنة خبرة في السوق' },
+  { id: 'years', value: 50, prefix: '+', label: 'سنة خبرة في السوق' },
   { id: 'clients', value: 850, prefix: '+', label: 'عميل وثق فينا' },
   { id: 'projects', value: 3200, prefix: '+', label: 'مشروع اتسلّم' },
   { id: 'satisfaction', value: 98, suffix: '%', label: 'نسبة رضا العملاء' },

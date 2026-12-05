@@ -32,8 +32,8 @@ import {
  * - بيترسم بس لما الـ scroll يتحرك (مش 60 مرة في الثانية طول الوقت)
  */
 
-const PINK = '#E2268F';
-const TEAL = '#22B5AF';
+const PINK = '#EC2987';
+const TEAL = '#1496A2';
 
 /* ---------------- خامات Matcap مرسومة بالكود ---------------- */
 
@@ -145,8 +145,8 @@ export class HeroScene {
     this.renderer.setClearColor(0x000000, 0);
     this.camera.position.set(0, 0, 9.5);
 
-    const pink = matcap(PINK, '#FF9BD0', '#5E0B38', TEAL);
-    const teal = matcap(TEAL, '#B9F7F3', '#063B39', PINK);
+    const pink = matcap(PINK, '#FF9AC8', '#5E0A33', TEAL);
+    const teal = matcap(TEAL, '#8FE3EA', '#033640', PINK);
     const pearl = matcap('#EEF2F4', '#FFFFFF', '#8D9AA6', PINK);
     this.disposables.push(pink, teal, pearl, pink.matcap!, teal.matcap!, pearl.matcap!);
 

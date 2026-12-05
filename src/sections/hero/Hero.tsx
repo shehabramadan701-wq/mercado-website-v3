@@ -32,9 +32,16 @@ export function Hero() {
     <section ref={sectionRef} id="top" className="relative h-[210vh]">
       <div className="sticky top-0 h-svh overflow-hidden">
         {/* خلفية بلونين (gradients ثابتة = خفيفة جداً) */}
-        <motion.div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_28%_45%,rgba(226,38,143,0.30),transparent_70%)]" style={{ opacity: pinkGlow }} />
-        <motion.div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_28%_45%,rgba(34,181,175,0.30),transparent_70%)]" style={{ opacity: tealGlow }} />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_85%_90%,rgba(34,181,175,0.12),transparent_70%)]" />
+        <motion.div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_28%_45%,rgba(236,41,135,0.30),transparent_70%)]" style={{ opacity: pinkGlow }} />
+        <motion.div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_28%_45%,rgba(20,150,162,0.30),transparent_70%)]" style={{ opacity: tealGlow }} />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_85%_90%,rgba(20,150,162,0.12),transparent_70%)]" />
+
+        {/* شرايط مايلة زي كارت الشركة (ثابتة = مفيش أي تقل) */}
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[58%] overflow-hidden md:inset-y-0 md:left-0 md:right-auto md:h-full md:w-[58%]">
+          <span className="absolute -left-[12%] -top-[20%] h-[140%] w-[26%] -skew-x-[24deg] bg-[#132235]" />
+          <span className="absolute left-[9%] -top-[20%] h-[140%] w-[7%] -skew-x-[24deg] bg-brand-teal/35" />
+          <span className="absolute left-[18%] -top-[20%] h-[140%] w-[3.5%] -skew-x-[24deg] bg-brand-pink/40" />
+        </div>
 
         <Hero3D progress={scrollYProgress} intro={intro} onReady={startIntro} />
 

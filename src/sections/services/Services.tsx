@@ -30,7 +30,7 @@ export function Services() {
 
   return (
     <section id="services" className="relative py-24 md:py-32">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_45%_35%_at_80%_20%,rgba(226,38,143,0.10),transparent_70%),radial-gradient(ellipse_45%_35%_at_15%_80%,rgba(34,181,175,0.12),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_45%_35%_at_80%_20%,rgba(236,41,135,0.10),transparent_70%),radial-gradient(ellipse_45%_35%_at_15%_80%,rgba(20,150,162,0.12),transparent_70%)]" />
       <Container className="relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading eyebrow="خدماتنا" title="وشّين لبراند واحد." highlight="وشّين" description="كل اللي براندك محتاجه من الفكرة للمطبوع — في مكان واحد." />
@@ -80,7 +80,7 @@ function ServiceCard({ service, index, tone }: { service: Service; index: number
       style={{ transformOrigin: pink ? 'right center' : 'left center' }}
     >
       {/* توهّج خفيف (gradient مش blur علشان يفضل خفيف) */}
-      <span aria-hidden className={cn('absolute -top-20 h-48 w-48 rounded-full', pink ? '-left-16 bg-[radial-gradient(circle,rgba(226,38,143,0.22),transparent_68%)]' : '-right-16 bg-[radial-gradient(circle,rgba(34,181,175,0.22),transparent_68%)]')} />
+      <span aria-hidden className={cn('absolute -top-20 h-48 w-48 rounded-full', pink ? '-left-16 bg-[radial-gradient(circle,rgba(236,41,135,0.22),transparent_68%)]' : '-right-16 bg-[radial-gradient(circle,rgba(20,150,162,0.22),transparent_68%)]')} />
       <div className="relative flex items-start justify-between">
         <span className={cn('grid h-12 w-12 place-items-center rounded-2xl', pink ? 'bg-brand-pink/15 text-brand-pink' : 'bg-brand-teal/15 text-brand-teal')}>
           <Icon name={service.icon} size={22} />

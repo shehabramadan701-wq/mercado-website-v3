@@ -9,6 +9,7 @@ import { ContactForm } from '@/sections/contact/ContactForm';
 // أي خانة فاضية في site.ts مش هتظهر
 const contactItems = [
   { icon: Phone, label: 'اتصل بينا', value: site.phone, href: `tel:${site.phone.replace(/\s/g, '')}`, ltr: true },
+  { icon: Phone, label: 'رقم تاني', value: site.phone2, href: `tel:${site.phone2.replace(/\s/g, '')}`, ltr: true },
   { icon: MessageCircle, label: 'واتساب', value: 'ابعتلنا رسالة', href: `https://wa.me/${site.whatsapp}` },
   { icon: Globe, label: 'الموقع', value: site.website, href: `https://${site.website}`, ltr: true, wide: true },
   { icon: Mail, label: 'الإيميل', value: site.email, href: `mailto:${site.email}`, wide: true },

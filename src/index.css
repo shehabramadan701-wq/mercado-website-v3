@@ -4,10 +4,10 @@
 
 /* 🎨 ألوان الموقع — كل لون مكتوب R G B علشان الشفافية تشتغل (bg-ink/80) */
 :root {
-  --ink: 8 12 16; /* الخلفية: أسود مايل للزيتي */
-  --ink-800: 14 20 26; /* الكروت */
-  --ink-700: 22 30 38;
-  --ink-600: 36 46 57; /* الخطوط والفواصل */
+  --ink: 11 20 30; /* الخلفية: كحلي غامق زي الكارت */
+  --ink-800: 17 29 42; /* الكروت */
+  --ink-700: 26 40 56;
+  --ink-600: 40 56 74; /* الخطوط والفواصل */
   --paper: 240 244 246; /* الكلام */
   --paper-200: 222 228 232;
   color-scheme: dark;
@@ -48,7 +48,7 @@
 @layer utilities {
   /* كلام بتدرّج البينك والزيتي */
   .text-duo {
-    background-image: linear-gradient(100deg, #f04ba3 0%, #c45aa8 40%, #2cc7c0 100%);
+    background-image: linear-gradient(100deg, #f24c9d 0%, #b0479c 42%, #3db8c4 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -57,7 +57,7 @@
   .border-duo {
     border: 1px solid transparent;
     background: linear-gradient(rgb(var(--ink-800)), rgb(var(--ink-800))) padding-box,
-      linear-gradient(120deg, rgba(226, 38, 143, 0.7), rgba(34, 181, 175, 0.7)) border-box;
+      linear-gradient(120deg, rgba(236, 41, 135, 0.7), rgba(20, 150, 162, 0.7)) border-box;
   }
   .preserve-3d {
     transform-style: preserve-3d;

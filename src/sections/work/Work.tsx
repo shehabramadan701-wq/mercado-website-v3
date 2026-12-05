@@ -60,7 +60,7 @@ export function Work() {
   return (
     <section ref={sectionRef} id="work" className="relative" style={{ height: `calc(100vh + ${Math.max(count, 1) * PER_CARD}vh)` }}>
       <div className="sticky top-0 flex h-svh items-center overflow-hidden">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_30%_55%,rgba(34,181,175,0.14),transparent_70%),radial-gradient(ellipse_35%_45%_at_70%_40%,rgba(226,38,143,0.10),transparent_70%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_30%_55%,rgba(20,150,162,0.14),transparent_70%),radial-gradient(ellipse_35%_45%_at_70%_40%,rgba(236,41,135,0.10),transparent_70%)]" />
         <Container className="relative grid w-full items-center gap-8 pt-16 lg:grid-cols-[1fr_1.1fr] lg:pt-0">
           <div className="order-2 lg:order-1">
             <SectionHeading eyebrow="أعمالنا" title="شغل بنفتخر بيه." highlight="بنفتخر" size="md" className="hidden lg:block" />

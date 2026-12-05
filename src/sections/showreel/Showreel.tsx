@@ -31,7 +31,7 @@ export function Showreel() {
       <Container>
         <SectionHeading align="center" eyebrow="شوريل" title="ميركادو في 20 ثانية." highlight="20 ثانية." />
         <div className="mt-14" style={{ perspective: 1600 }}>
-          <motion.div className="relative mx-auto max-w-5xl rounded-[1.75rem] bg-duo p-[1.5px] shadow-[0_50px_120px_-40px_rgba(34,181,175,0.45)]" style={{ rotateY, rotateX, scale }}>
+          <motion.div className="relative mx-auto max-w-5xl rounded-[1.75rem] bg-duo p-[1.5px] shadow-[0_50px_120px_-40px_rgba(20,150,162,0.45)]" style={{ rotateY, rotateX, scale }}>
             <div className="relative overflow-hidden rounded-[1.7rem] bg-black">
               <video ref={videoRef} src={videoSrc} poster={posterSrc} muted loop playsInline preload="metadata" className="block aspect-video w-full" />
               <button
