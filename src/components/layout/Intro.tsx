@@ -5,20 +5,26 @@ import { finishIntro } from '@/features/ui/uiSlice';
 
 /**
  * 🎬 الانترو:
- * 1. شاشة التحميل (في index.html): العملة بتلف وبتتنطط لحد ما الموقع يجهز
- * 2. أول ما يجهز: العملة بتنزل وتقف على وشها
+ * 1. شاشة التحميل (في index.html): العملة بتلف وبتتنطط وتحتها شريط تحميل بنسبة من 0 لـ 100%
+ *    النسبة ماشية مع التحميل الحقيقي: ملفات الموقع ← الخط ← الصفحة كلها ← العملة الـ 3D
+ * 2. أول ما توصل 100%: العملة بتنزل وتقف على وشها
  * 3. الشاشة الكحلي بتتسحب لليمين كشريط مايل ووراها شريط زيتي وبينك (زي الكارت) وتكشف الموقع
  */
 type Phase = 'loading' | 'out' | 'done';
 
-const MIN_LOADER = 1400; // ms: أقل وقت للعملة علشان تتشاف وهي بتتنطط
+const MIN_LOADER = 1200; // ms: أقل وقت للعملة علشان تتشاف وهي بتتنطط
 const MAX_LOADER = 8000; // ms: مهما حصل منستناش أكتر من كده
 const SWEEP = 1.05; // ثانية
 const SKEW = 20;
 
 declare global {
   interface Window {
-    __loader?: { land: () => Promise<void>; leave: () => void };
+    __loader?: {
+      progress: (value: number) => void;
+      whenFull: () => Promise<void>;
+      land: () => Promise<void>;
+      leave: () => void;
+    };
   }
 }
 
@@ -50,10 +56,13 @@ export function Intro() {
     return { pink, teal, gap, navy, left, distance: vw + skew - left };
   }, []);
 
-  // الصفحة + الخط + أقل وقت للعملة
+  // الصفحة + الخط + أقل وقت للعملة (وكل مرحلة بتزوّد النسبة)
   useEffect(() => {
     let cancelled = false;
-    Promise.all([pageLoaded(), document.fonts?.ready ?? Promise.resolve(), wait(MIN_LOADER - performance.now())]).then(() => {
+    window.__loader?.progress(60); // ملفات الموقع نزلت و React اشتغل
+    const fonts = (document.fonts?.ready ?? Promise.resolve()).then(() => window.__loader?.progress(72));
+    const page = pageLoaded().then(() => window.__loader?.progress(85));
+    Promise.all([page, fonts, wait(MIN_LOADER - performance.now())]).then(() => {
       if (!cancelled) setLoaded(true);
     });
     return () => {
@@ -67,6 +76,7 @@ export function Intro() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let started = false;
     const timeout = setTimeout(() => start(), Math.max(0, MAX_LOADER - performance.now()));
+    if (sceneReady) window.__loader?.progress(loaded ? 100 : 92);
     if ((loaded && sceneReady) || reduced) start();
     function start() {
       if (started) return;
@@ -78,7 +88,17 @@ export function Intro() {
         setPhase('done');
         return;
       }
-      (window.__loader?.land() ?? Promise.resolve()).then(() => setPhase('out'));
+      // 100% ← العملة تنزل على وشها ← الشرايط تكشف الموقع
+      const loader = window.__loader;
+      if (!loader) {
+        setPhase('out');
+        return;
+      }
+      loader.progress(100);
+      loader
+        .whenFull()
+        .then(() => loader.land())
+        .then(() => setPhase('out'));
     }
     return () => clearTimeout(timeout);
   }, [loaded, sceneReady, phase, dispatch]);
