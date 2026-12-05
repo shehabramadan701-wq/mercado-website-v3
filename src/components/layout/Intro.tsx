@@ -12,7 +12,7 @@ import { finishIntro } from '@/features/ui/uiSlice';
  */
 type Phase = 'loading' | 'out' | 'done';
 
-const MIN_LOADER = 1200; // ms: أقل وقت للعملة علشان تتشاف وهي بتتنطط
+const MIN_LOADER = 1200; // ms: أقل وقت (المدة الحقيقية بتتظبط من MIN_MS في index.html)
 const MAX_LOADER = 8000; // ms: مهما حصل منستناش أكتر من كده
 const SWEEP = 1.05; // ثانية
 const SKEW = 20;

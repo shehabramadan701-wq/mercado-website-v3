@@ -134,6 +134,11 @@
        * leave()     = شاشة التحميل تختفي (الشرايط بتكشف الموقع)
        */
       (function () {
+        /*
+         * ⏱ أقل مدة لشاشة التحميل (بالملي ثانية) — النسبة بتعدّ بالراحة على طول المدة دي.
+         * مؤقتاً 6500 علشان تتشاف كويس. للنسخة العادية رجّعها 1200.
+         */
+        var MIN_MS = 6500;
         var fill = document.getElementById('ld-fill');
         var pct = document.getElementById('ld-pct');
         var shown = 0;
@@ -141,8 +146,11 @@
         var waiters = [];
         function tick() {
           // بيقرّب من الهدف بنعومة، وبيزحف شوية لو المرحلة الجاية اتأخرت (علشان ميبانش واقف)
-          if (shown < target) shown = Math.min(target, shown + Math.max(0.18, (target - shown) * 0.07));
-          else if (target < 100 && shown < target + 12) shown += 0.025;
+          // ومش بيسبق الوقت: لحد MIN_MS النسبة ماشية مع الوقت بالراحة
+          var cap = Math.min(100, (performance.now() / MIN_MS) * 100);
+          var goal = Math.min(target, cap);
+          if (shown < goal) shown = Math.min(goal, shown + Math.max(0.18, (goal - shown) * 0.07));
+          else if (target < 100 && shown < Math.min(target + 12, cap)) shown += 0.025;
           fill.style.transform = 'scaleX(' + shown / 100 + ')';
           pct.textContent = Math.floor(shown);
           if (shown >= 100) {
